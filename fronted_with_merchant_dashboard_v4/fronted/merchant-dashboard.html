@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم المحل | Fashion House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span>F</span><div>Fashion House<small>إدارة المتجر</small></div></a>
+      <nav>
+        <a class="active" href="#overview" data-section="overview">▦ نظرة عامة</a>
+        <a href="#products" data-section="products">□ المنتجات</a>
+        <a href="#categories" data-section="categories">☰ الأقسام</a>
+        <a href="#settings" data-section="settings">⚙ إعدادات استقبال الطلبات</a>
+      </nav>
+      <a class="store-link" href="index.html">← العودة إلى المتجر</a>
+      <p class="prototype-note">نسخة تجريبية Frontend<br>البيانات محفوظة على هذا المتصفح فقط.</p>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><span class="eyebrow">MERCHANT DASHBOARD</span><h1 id="pageTitle">نظرة عامة</h1></div>
+        <a class="view-store" href="index.html" target="_blank" rel="noopener">عرض المتجر ↗</a>
+      </header>
+
+      <section class="dashboard-section active" id="section-overview">
+        <div class="welcome-card"><div><h2>أهلاً بيك في لوحة التحكم</h2><p>من هنا تقدر تدير منتجات المحل وتحدد طرق استقبال طلبات العملاء.</p></div><span class="welcome-icon">✦</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>إجمالي المنتجات</span><strong id="statProducts">0</strong><small>منتج في الكتالوج</small></article>
+          <article class="stat-card"><span>طريقة استقبال الطلبات</span><strong class="stat-text" id="statChannel">WhatsApp</strong><small>حسب إعدادات المحل</small></article>
+          <article class="stat-card"><span>أرقام WhatsApp</span><strong id="statWhatsapp">0</strong><small>رقم استقبال محفوظ</small></article>
+        </div>
+        <div class="panel quick-panel"><h3>اختصارات سريعة</h3><div class="quick-actions"><button class="primary-button" data-go="products">＋ إضافة منتج</button><button class="secondary-button" data-go="settings">تعديل طرق استقبال الطلبات</button></div></div>
+        <div class="notice"><strong>معلومة مهمة:</strong> الطلبات حاليًا تُرسل مباشرة إلى WhatsApp أو Messenger. لا توجد قاعدة بيانات أو سجل طلبات داخل لوحة التحكم في هذه المرحلة؛ سنضيف إدارة الطلبات بعد بناء الـBackend.</div>
+      </section>
+
+      <section class="dashboard-section" id="section-products">
+        <div class="section-toolbar"><div><h2>إدارة المنتجات</h2><p>أضف المنتجات أو عدّل بياناتها، وستظهر التغييرات في واجهة المتجر.</p></div><button class="primary-button" id="addProductBtn">＋ إضافة منتج</button></div>
+        <div class="panel table-panel">
+          <div class="table-scroll"><table><thead><tr><th>المنتج</th><th>السعر</th><th>القسم</th><th>الإجراءات</th></tr></thead><tbody id="productsTableBody"></tbody></table></div>
+          <p class="empty-state" id="emptyProducts" hidden>لا توجد منتجات. ابدأ بإضافة أول منتج.</p>
+        </div>
+      </section>
+
+      <section class="dashboard-section" id="section-categories">
+        <div class="section-toolbar"><div><h2>إدارة الأقسام</h2><p>الأقسام هنا تظهر في المتجر وفي نموذج المنتج.</p></div><button class="primary-button" type="button" id="addCategoryBtn">＋ إضافة قسم</button></div>
+        <div class="panel table-panel">
+          <div class="table-scroll"><table class="categories-table"><thead><tr><th>اسم القسم</th><th>عدد المنتجات</th><th>الإجراءات</th></tr></thead><tbody id="categoriesTableBody"></tbody></table></div>
+          <p class="empty-state" id="emptyCategories" hidden>لا توجد أقسام. ابدأ بإضافة أول قسم.</p>
+        </div>
+      </section>
+
+      <section class="dashboard-section" id="section-settings">
+        <div class="section-toolbar"><div><h2>إعدادات استقبال الطلبات</h2><p>حدد القنوات التي يستطيع العميل إرسال طلبه من خلالها.</p></div></div>
+        <form class="panel settings-form" id="merchantSettingsForm">
+          <div class="form-field"><label for="orderMode">طرق استقبال الطلبات</label><select id="orderMode"><option value="whatsapp">WhatsApp فقط</option><option value="messenger">Messenger فقط</option><option value="both">WhatsApp و Messenger</option></select></div>
+          <div class="form-field" id="whatsappGroup"><label>أرقام WhatsApp الخاصة بالمحل</label><div id="whatsappFields"></div><button type="button" class="secondary-button add-number" id="addWhatsapp">＋ إضافة رقم WhatsApp</button><small>أول رقم هو الرقم الأساسي، ويمكن إضافة أرقام أخرى.</small></div>
+          <div class="form-field" id="messengerGroup"><label for="facebookPageUrl">رابط صفحة Facebook</label><input id="facebookPageUrl" type="url" placeholder="https://www.facebook.com/YourStorePage"><small>أدخل الرابط الكامل للصفحة، وليس اسمها. سيتم فتح محادثة الصفحة على Messenger.</small></div>
+          <div class="form-actions"><button class="primary-button" type="submit">حفظ الإعدادات</button><span id="settingsStatus" role="status"></span></div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="productModal" aria-hidden="true">
+    <form class="modal-card" id="productForm">
+      <button class="modal-close" type="button" id="closeProductModal" aria-label="إغلاق">×</button>
+      <h2 id="productModalTitle">إضافة منتج</h2>
+      <input type="hidden" id="productId">
+      <div class="form-field"><label for="productName">اسم المنتج *</label><input id="productName" required maxlength="90" placeholder="مثال: تيشيرت رجالي"></div>
+      <div class="form-row"><div class="form-field"><label for="productPrice">السعر بالجنيه *</label><input id="productPrice" type="number" min="0" step="0.01" required></div><div class="form-field"><label for="productCategory">القسم *</label><select id="productCategory" required></select></div></div>
+      <div class="form-field"><label for="productImage">رابط صورة المنتج *</label><input id="productImage" type="url" required placeholder="https://example.com/image.jpg"></div>
+      <div class="form-field"><label for="productDescription">وصف المنتج</label><textarea id="productDescription" rows="3" placeholder="اكتب وصفًا مختصرًا للمنتج"></textarea></div>
+      <div class="form-row"><div class="form-field"><label for="productSizes">المقاسات (افصل بينها بفاصلة)</label><input id="productSizes" placeholder="S, M, L, XL"></div><div class="form-field"><label for="productColors">الألوان (افصل بينها بفاصلة)</label><input id="productColors" placeholder="أسود, أبيض, أزرق"></div></div>
+      <div class="form-actions"><button class="primary-button" type="submit">حفظ المنتج</button><button class="secondary-button" type="button" id="cancelProduct">إلغاء</button></div>
+    </form>
+  </div>
+  <div class="modal" id="categoryModal" aria-hidden="true">
+    <form class="modal-card" id="categoryForm" novalidate>
+      <button class="modal-close" type="button" data-close aria-label="إغلاق">×</button>
+      <h2 id="categoryModalTitle">إضافة قسم</h2>
+      <div class="form-field"><label for="categoryName">اسم القسم *</label><input id="categoryName" maxlength="40" autocomplete="off"><small class="field-error" id="categoryError" role="alert"></small></div>
+      <div class="form-actions"><button class="primary-button" type="submit">حفظ القسم</button><button class="secondary-button" type="button" data-close>إلغاء</button></div>
+    </form>
+  </div>
+  <div class="modal" id="deleteCategoryModal" aria-hidden="true">
+    <form class="modal-card" id="deleteCategoryForm">
+      <button class="modal-close" type="button" data-close aria-label="إغلاق">×</button>
+      <h2>نقل المنتجات وحذف القسم</h2>
+      <p id="deleteCategoryMessage"></p>
+      <div class="form-field"><label for="moveToCategory">نقل المنتجات إلى</label><select id="moveToCategory" required></select></div>
+      <div class="form-actions"><button class="primary-button" type="submit">نقل وحذف</button><button class="secondary-button" type="button" data-close>إلغاء</button></div>
+    </form>
+  </div>
+  <script src="js/categories.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/dashboard-categories.js"></script>
+</body>
+</html>

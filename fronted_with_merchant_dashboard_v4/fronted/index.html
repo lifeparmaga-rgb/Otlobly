@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fashion House | متجرك الإلكتروني</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container navbar">
+
+            <a href="#" class="logo">
+                <span class="logo-icon">F</span>
+                Fashion House
+            </a>
+
+            <nav class="nav-links">
+                <a href="#home">الرئيسية</a>
+                <a href="#categories">الأقسام</a>
+                <a href="#products">المنتجات</a>
+                <a href="#contact">تواصل معنا</a>
+            </nav>
+
+            <div class="header-actions">
+                <a class="settings-button" href="merchant-dashboard.html">⚙ لوحة التحكم</a>
+                <button class="cart-button" id="openCart" type="button">
+                    🛒 السلة
+                    <span id="cartCount">0</span>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero" id="home">
+            <div class="container hero-content">
+
+                <div class="hero-text">
+                    <span class="eyebrow">FASHION HOUSE COLLECTION</span>
+
+                    <h1>
+                        اكتشف أناقتك
+                        <span>بأسلوب مختلف</span>
+                    </h1>
+
+                    <p>
+                        اختار من أحدث المنتجات، واستمتع بتجربة تسوق
+                        سهلة وسريعة، واطلب منتجاتك مباشرة عبر واتساب.
+                    </p>
+
+                    <a href="#products" class="primary-button">
+                        تسوق الآن
+                    </a>
+                </div>
+
+                <div class="hero-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900"
+                        alt="Fashion collection">
+                </div>
+
+            </div>
+        </section>
+
+        <section class="categories-section" id="categories">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">OUR COLLECTION</span>
+                        <h2>تسوق حسب القسم</h2>
+                    </div>
+                </div>
+
+                <div class="category-list" id="categoryList">
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="products-section" id="products">
+            <div class="container">
+
+                <div class="products-heading">
+
+                    <div>
+                        <span class="eyebrow">OUR PRODUCTS</span>
+                        <h2>منتجاتنا</h2>
+                        <p>اختار المنتج المناسب ليك</p>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="ابحث عن منتج..."
+                        aria-label="ابحث عن منتج">
+
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products are rendered using JavaScript -->
+                </div>
+
+                <p class="empty-message" id="emptyMessage" hidden>
+                    مفيش منتجات مطابقة للبحث.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <h3>Fashion House</h3>
+            <p>اختيارات مميزة وتجربة تسوق أسهل.</p>
+            <p>جميع الحقوق محفوظة © 2026</p>
+        </div>
+    </footer>
+
+    <!-- Merchant Settings -->
+    <div class="merchant-settings-modal" id="merchantSettingsModal" aria-hidden="true">
+        <div class="merchant-settings-content" role="dialog" aria-modal="true" aria-labelledby="merchantSettingsTitle">
+            <button class="modal-close" id="closeMerchantSettings" type="button" aria-label="إغلاق">✕</button>
+            <h2 id="merchantSettingsTitle">إعدادات استقبال الطلبات</h2>
+            <p class="settings-note">حدد الطرق التي يستطيع العميل إرسال الطلب من خلالها.</p>
+
+            <div class="settings-field">
+                <label for="merchantOrderMode">طرق استقبال الطلبات</label>
+                <select id="merchantOrderMode">
+                    <option value="whatsapp">WhatsApp فقط</option>
+                    <option value="messenger">Messenger فقط</option>
+                    <option value="both">WhatsApp و Messenger</option>
+                </select>
+            </div>
+
+            <div id="merchantWhatsappSettings" class="settings-field">
+                <label>أرقام WhatsApp الخاصة بالمحل</label>
+                <div id="merchantWhatsappNumbersList"></div>
+                <button class="secondary-button add-merchant-number" id="addMerchantWhatsappNumber" type="button">+ إضافة رقم WhatsApp</button>
+                <small>أول رقم هو الأساسي، ويمكن إضافة أرقام أخرى اختيارية.</small>
+            </div>
+
+            <div id="merchantMessengerSettings" class="settings-field">
+                <label for="merchantMessengerPageUrl">رابط صفحة Facebook</label>
+                <input type="url" id="merchantMessengerPageUrl" placeholder="https://www.facebook.com/YourStorePage" inputmode="url" autocomplete="url">
+                <small>الصق الرابط الكامل لصفحة المحل على Facebook، وليس اسم الصفحة؛ حتى نحدد الصفحة الصحيحة حتى لو وُجدت صفحات أخرى بالاسم نفسه.</small>
+            </div>
+
+            <div class="settings-actions">
+                <button id="saveMerchantSettings" class="primary-button" type="button">حفظ الإعدادات</button>
+                <button id="cancelMerchantSettings" class="secondary-button" type="button">إلغاء</button>
+            </div>
+            <p class="settings-note">الإعدادات محفوظة محليًا على هذا المتصفح في النسخة التجريبية. لاحقًا ستُحفظ لكل متجر من لوحة التحكم.</p>
+        </div>
+    </div>
+
+    <!-- Shopping Cart -->
+    <div class="cart-overlay" id="cartOverlay">
+
+        <aside class="cart-panel">
+
+            <div class="cart-header">
+                <h2>سلة المشتريات</h2>
+                <button id="closeCart" aria-label="إغلاق السلة">✕</button>
+            </div>
+
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items -->
+            </div>
+
+
+<div class="checkout-form">
+
+    <h3>بيانات التوصيل</h3>
+
+    <input
+        type="text"
+        id="customerName"
+        placeholder="اسم العميل"
+        required>
+
+
+<!-- Primary Phone -->
+<div class="phone-field">
+
+    <label for="customerPhone">
+        رقم الموبايل الأساسي
+        <span class="required">*</span>
+    </label>
+
+    <input
+        type="tel"
+        id="customerPhone"
+        placeholder="01xxxxxxxxx"
+        required
+        maxlength="11">
+
+</div>
+
+<!-- Optional Phone Numbers -->
+<div class="additional-phones">
+
+    <label>
+        أرقام موبايل إضافية
+        <span class="optional">(اختياري)</span>
+    </label>
+
+    <div id="additionalPhones"></div>
+
+    <button
+        type="button"
+        id="addPhoneButton"
+        class="add-phone-button">
+
+        + إضافة رقم آخر
+
+    </button>
+
+</div>
+
+    <input
+        type="text"
+        id="customerAddress"
+        placeholder="العنوان بالتفصيل"
+        required>
+
+    <textarea
+        id="orderNotes"
+        placeholder="ملاحظات إضافية (اختياري)"
+        rows="2"></textarea>
+
+</div>
+
+
+            <div class="cart-footer">
+                <div id="orderChannelChooser" class="order-channel-chooser" hidden>
+                    <label for="orderChannelSelect">طريقة إرسال الطلب</label>
+                    <select id="orderChannelSelect">
+                        <option value="whatsapp">WhatsApp</option>
+                        <option value="messenger">Messenger</option>
+                    </select>
+                </div>
+                <div id="merchantWhatsappChooser" class="order-channel-chooser" hidden>
+                    <label for="checkoutWhatsappNumber">رقم WhatsApp لاستقبال الطلب</label>
+                    <select id="checkoutWhatsappNumber"></select>
+                </div>
+                <div class="total-row">
+                    <span>الإجمالي:</span>
+                    <strong id="cartTotal">0 جنيه</strong>
+                </div>
+
+                <button class="whatsapp-button" id="checkoutButton" type="button">
+                    اطلب عبر WhatsApp
+                </button>
+            </div>
+
+        </aside>
+
+    </div>
+
+
+<!-- Product Details Modal -->
+
+<div class="product-modal" id="productModal">
+
+    <div class="product-modal-content">
+
+        <button
+            class="modal-close"
+            id="closeProductModal"
+            aria-label="إغلاق">
+            ✕
+        </button>
+
+        <div id="productDetails"></div>
+
+    </div>
+
+</div>
+
+
+    <script src="js/categories.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
